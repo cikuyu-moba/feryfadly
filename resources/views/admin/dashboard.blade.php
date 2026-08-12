@@ -141,12 +141,12 @@
 
         <!-- Instagram Feed Management Card -->
         <div class="admin-section-card">
-            <h2><i class="fa-brands fa-instagram text-accent"></i> Kelola Manual Preview Instagram (3 Postingan)</h2>
+            <h2><i class="fa-brands fa-instagram text-accent"></i> Kelola Embed Instagram (3 Postingan)</h2>
             <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
-                Tuliskan URL postingan Instagram dan unggah gambar tangkapan layar (screenshot) postingan Anda di sini untuk memunculkannya di halaman depan.
+                Masukkan URL postingan Instagram Anda di bawah ini. Postingan akan otomatis di-embed secara langsung dan interaktif di halaman depan.
             </p>
             
-            <form action="{{ route('admin.instagram.update') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.instagram.update') }}" method="POST">
                 @csrf
                 <div class="ig-admin-grid">
                     @foreach($instagramPosts as $index => $post)
@@ -156,29 +156,7 @@
                             
                             <div class="form-group">
                                 <label for="post_url_{{ $index }}">URL Postingan Instagram</label>
-                                <input type="url" name="posts[{{ $index }}][post_url]" id="post_url_{{ $index }}" class="form-control" value="{{ old('posts.'.$index.'.post_url', $post->post_url) }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="caption_{{ $index }}">Caption Singkat</label>
-                                <textarea name="posts[{{ $index }}][caption]" id="caption_{{ $index }}" rows="3" class="form-control">{{ old('posts.'.$index.'.caption', $post->caption) }}</textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="image_{{ $index }}">Unggah Gambar Baru (Maks 2MB)</label>
-                                <input type="file" name="posts[{{ $index }}][image]" id="image_{{ $index }}" class="form-control" accept="image/*">
-                                <div style="margin-top: 1rem;">
-                                    <p style="font-size: 0.85rem; color: var(--text-muted);">Gambar saat ini:</p>
-                                    @if($post->image_path)
-                                        @if(str_starts_with($post->image_path, 'http'))
-                                            <img src="{{ $post->image_path }}" class="preview-thumbnail">
-                                        @else
-                                            <img src="{{ asset($post->image_path) }}" class="preview-thumbnail">
-                                        @endif
-                                    @else
-                                        <p style="font-size: 0.85rem; color: red;">Belum ada gambar</p>
-                                    @endif
-                                </div>
+                                <input type="url" name="posts[{{ $index }}][post_url]" id="post_url_{{ $index }}" class="form-control" value="{{ old('posts.'.$index.'.post_url', $post->post_url) }}" placeholder="https://www.instagram.com/p/..." required>
                             </div>
                         </div>
                     @endforeach

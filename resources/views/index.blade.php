@@ -132,28 +132,10 @@
                 <h2><i class="fa-brands fa-instagram text-accent"></i> Galeri & Catatan Instagram</h2>
             </div>
 
-            <div class="feed-grid">
+            <div class="feed-grid" style="align-items: start; justify-items: center;">
                 @forelse($instagramPosts as $post)
-                    <div class="card">
-                        <div class="card-img-wrapper">
-                            <span class="instagram-tag"><i class="fa-brands fa-instagram"></i> Instagram</span>
-                            @if($post->image_path)
-                                @if(str_starts_with($post->image_path, 'http'))
-                                    <img src="{{ $post->image_path }}" alt="Instagram Post" class="card-img">
-                                @else
-                                    <img src="{{ asset($post->image_path) }}" alt="Instagram Post" class="card-img">
-                                @endif
-                            @else
-                                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Instagram Post" class="card-img">
-                            @endif
-                        </div>
-                        <div class="card-content">
-                            <span class="card-date">{{ $post->updated_at->format('d M Y') }}</span>
-                            <p class="card-desc" style="margin-bottom: 1.5rem;">
-                                {{ $post->caption }}
-                            </p>
-                            <a href="{{ $post->post_url }}" target="_blank" class="card-link">Lihat Postingan <i class="fa-solid fa-up-right-from-square"></i></a>
-                        </div>
+                    <div style="width: 100%; max-width: 400px; background: #fff; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; justify-content: center;">
+                        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="{{ $post->post_url }}" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; margin: 0; padding:0; width:100%;"></blockquote>
                     </div>
                 @empty
                     <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Belum ada postingan Instagram yang ditambahkan.</p>
@@ -349,6 +331,14 @@
                     tentangSection.classList.add('reveal-active');
                 }, 100);
             });
+        }
+        
+        // Load Instagram embed script if there are embed elements
+        if (document.querySelector('.instagram-media')) {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.instagram.com/embed.js';
+            document.body.appendChild(script);
         }
     });
 </script>

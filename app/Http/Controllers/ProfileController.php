@@ -144,43 +144,26 @@ class ProfileController extends Controller
             'posts' => 'required|array|min:3|max:3',
             'posts.*.id' => 'required|exists:instagram_posts,id',
             'posts.*.post_url' => 'required|url',
-            'posts.*.caption' => 'nullable|string',
-            'posts.*.image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048'
         ]);
 
         $postsData = $request->input('posts');
-        $files = $request->file('posts') ?? [];
 
-        foreach ($postsData as $index => $data) {
+        foreach ($postsData as $data) {
             $post = InstagramPost::find($data['id']);
             
-            $updateData = [
-                'post_url' => $data['post_url'],
-                'caption' => $data['caption'] ?? ''
-            ];
-
-            // Handle individual file upload for this post item
-            if (isset($files[$index]['image'])) {
-                // Delete old image if exists locally
-                if ($post->image_path && !str_starts_with($post->image_path, 'http') && File::exists(public_path($post->image_path))) {
-                    File::delete(public_path($post->image_path));
-                }
-
-                $file = $files[$index]['image'];
-                $filename = 'ig_post_' . $post->id . '_' . time() . '.' . $file->getClientOriginalExtension();
-                
-                if (!File::isDirectory(public_path('uploads'))) {
-                    File::makeDirectory(public_path('uploads'), 0755, true, true);
-                }
-
-                $file->move(public_path('uploads'), $filename);
-                $updateData['image_path'] = 'uploads/' . $filename;
+            // Delete old image file if exists locally
+            if ($post->image_path && !str_starts_with($post->image_path, 'http') && File::exists(public_path($post->image_path))) {
+                File::delete(public_path($post->image_path));
             }
 
-            $post->update($updateData);
+            $post->update([
+                'post_url' => $data['post_url'],
+                'image_path' => null,
+                'caption' => null,
+            ]);
         }
 
-        return back()->with('success', 'Postingan Instagram berhasil diperbarui!');
+        return back()->with('success', 'Embed Instagram berhasil diperbarui!');
     }
 
     /**
